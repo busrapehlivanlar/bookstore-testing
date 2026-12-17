@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- D:\dersler\bookstore_project\.venv\Scripts\python.exe
+flaky demo: FLAKY_DEMO_SEED=1
+rootdir: D:\dersler\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+flaky_demo/order_dependent_before.py::test_place_order PASSED            [ 33%]
+flaky_demo/order_dependent_before.py::test_ship_order PASSED             [ 66%]
+flaky_demo/order_dependent_before.py::test_full_stock_is_available FAILED [100%]
+
+================================== FAILURES ===================================
+________________________ test_full_stock_is_available _________________________
+
+    def test_full_stock_is_available():
+>       assert SHOP.stock['A'] == 5
+E       assert 3 == 5
+
+flaky_demo\order_dependent_before.py:19: AssertionError
+=========================== short test summary info ===========================
+FAILED flaky_demo/order_dependent_before.py::test_full_stock_is_available - a...
+========================= 1 failed, 2 passed in 0.06s =========================

@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- D:\dersler\bookstore_project\.venv\Scripts\python.exe
+flaky demo: FLAKY_DEMO_SEED=8
+rootdir: D:\dersler\bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 3 items
+
+flaky_demo/order_dependent_before.py::test_ship_order FAILED             [ 33%]
+flaky_demo/order_dependent_before.py::test_place_order PASSED            [ 66%]
+flaky_demo/order_dependent_before.py::test_full_stock_is_available FAILED [100%]
+
+================================== FAILURES ===================================
+_______________________________ test_ship_order _______________________________
+
+    def test_ship_order():
+>       SHOP.ship('O1')                 # KeyError if test_place_order has not run yet
+        ^^^^^^^^^^^^^^^
+
+flaky_demo\order_dependent_before.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000011F3BC82D80>
+order_id = 'O1'
+
+    def ship(self, order_id):
+>       order = self.orders[order_id]
+                ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'O1'
+
+bookstore\orders.py:23: KeyError
+________________________ test_full_stock_is_available _________________________
+
+    def test_full_stock_is_available():
+>       assert SHOP.stock['A'] == 5
+E       assert 3 == 5
+
+flaky_demo\order_dependent_before.py:19: AssertionError
+=========================== short test summary info ===========================
+FAILED flaky_demo/order_dependent_before.py::test_ship_order - KeyError: 'O1'
+FAILED flaky_demo/order_dependent_before.py::test_full_stock_is_available - a...
+========================= 2 failed, 1 passed in 0.06s =========================
