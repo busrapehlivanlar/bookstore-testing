@@ -1,0 +1,57 @@
+# after fixing D2
+warning: in the working copy of 'bookstore/orders.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+index e5048b5..81a58d6 100644
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -11,7 +11,7 @@ class Bookstore:
+             raise ValueError('duplicate order')
+         if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+             raise ValueError('invalid order')
+-        if quantity >= self.stock[sku]:
++        if quantity > self.stock[sku]:
+             raise ValueError('insufficient stock')
+         total = order_total(quantity * unit_price, premium, coupon, express)
+         self.stock[sku] -= quantity
+
+$ python -m pytest -q
+...................F.....F.............................................. [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+_ test_invalid_transition_raises_and_changes_nothing[ST6-SHIPPED-cancel-R-O5-R-O6] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000024D06835B50>
+state = 'SHIPPED', event = 'cancel'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+        put_in_state(shop, state)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:154: Failed
+_________________ test_cancel_after_ship_keeps_order_shipped __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000024D06836A80>
+
+    def test_cancel_after_ship_keeps_order_shipped(shop):
+        """SQ4: place -> ship -> cancel, still SHIPPED, stock 3, R-O6."""
+        put_in_state(shop, 'PLACED')
+        shop.ship('O1')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:184: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST6-SHIPPED-cancel-R-O5-R-O6]
+FAILED tests/test_orders.py::test_cancel_after_ship_keeps_order_shipped - Fai...
+2 failed, 82 passed in 0.13s
