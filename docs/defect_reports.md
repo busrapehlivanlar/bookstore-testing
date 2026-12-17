@@ -68,3 +68,18 @@ for a valid input at a boundary, no state corruption.
 - **Impact:** inventory corruption: units already shipped to a customer reappear as available
   stock and can be sold again; a shipped order's status is overwritten.
 - **Proposed correction:** `if order['status'] != 'PLACED':`
+
+---
+
+## Correction status
+
+| ID | Fix commit | Change | Tests after this commit |
+|---|---|---|---|
+| D1 | `402c8b6` | `subtotal > 10000` -> `subtotal >= 10000` | 81 passed, 3 failed (D2, D3 remain) |
+| D2 | `a39f774` | `quantity >= self.stock[sku]` -> `quantity > self.stock[sku]` | 82 passed, 2 failed (D3 remains) |
+| D3 | `e2ecd9b` | `order['status'] == 'CANCELLED'` -> `order['status'] != 'PLACED'` | 84 passed, 0 failed |
+
+Each fix changes one line. No test or assertion was modified to obtain the passing result.
+Outputs: `evidence/03_fixes/after_D1.txt`, `after_D2.txt`, `after_D3.txt`.
+The original implementation remains available as tag `baseline-original`; the corrected one is
+tagged `corrected`.
