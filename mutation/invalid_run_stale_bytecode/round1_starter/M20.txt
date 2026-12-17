@@ -1,0 +1,6 @@
+bookstore/pricing.py:8
+- if coupon:
++ if coupon or premium:
+
+..                                                                       [100%]
+2 passed in 0.02s

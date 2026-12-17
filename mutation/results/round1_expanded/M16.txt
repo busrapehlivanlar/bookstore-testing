@@ -1,0 +1,178 @@
+bookstore/orders.py:30
+- if order['status'] != 'PLACED':
++ if order['status'] == 'PLACED':
+
+.................F.FFF..FFF............................................. [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000028267EE5910>
+
+    def test_cancel_placed_order_restores_stock(shop):
+        """ST4, SQ2: PLACED -> CANCELLED, stock restored, R-O5."""
+        put_in_state(shop, 'PLACED')
+>       shop.cancel('O1')
+
+tests\test_orders.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000028267EE5910>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_ test_invalid_transition_raises_and_changes_nothing[ST6-SHIPPED-cancel-R-O5-R-O6] _
+
+shop = <bookstore.orders.Bookstore object at 0x00000282665D0140>
+state = 'SHIPPED', event = 'cancel'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+        put_in_state(shop, state)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:154: Failed
+_ test_invalid_transition_raises_and_changes_nothing[ST7-CANCELLED-ship-R-O6] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000028267EE74D0>
+state = 'CANCELLED', event = 'ship'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+>       put_in_state(shop, state)
+
+tests\test_orders.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_orders.py:40: in put_in_state
+    store.cancel('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000028267EE74D0>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_ test_invalid_transition_raises_and_changes_nothing[ST8-CANCELLED-cancel-R-O5-R-O6] _
+
+shop = <bookstore.orders.Bookstore object at 0x0000028267EE7620>
+state = 'CANCELLED', event = 'cancel'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+>       put_in_state(shop, state)
+
+tests\test_orders.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_orders.py:40: in put_in_state
+    store.cancel('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000028267EE7620>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_________________ test_cancel_twice_restores_stock_only_once __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000028267EE7170>
+
+    def test_cancel_twice_restores_stock_only_once(shop):
+        """SQ3: place -> cancel -> cancel, stock 5 (not 7), R-O5 'exactly once'."""
+        put_in_state(shop, 'PLACED')
+>       shop.cancel('O1')
+
+tests\test_orders.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000028267EE7170>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+_________________ test_cancel_after_ship_keeps_order_shipped __________________
+
+shop = <bookstore.orders.Bookstore object at 0x0000028267EE7F20>
+
+    def test_cancel_after_ship_keeps_order_shipped(shop):
+        """SQ4: place -> ship -> cancel, still SHIPPED, stock 3, R-O6."""
+        put_in_state(shop, 'PLACED')
+        shop.ship('O1')
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:184: Failed
+____________ test_cancel_one_of_two_orders_affects_only_that_order ____________
+
+shop = <bookstore.orders.Bookstore object at 0x0000028267F69220>
+
+    def test_cancel_one_of_two_orders_affects_only_that_order(shop):
+        """SQ5: cancelling O1 restores only O1's quantity, O2 stays PLACED, R-O5."""
+        shop.place('O1', 'A', 2, 1000)
+        shop.place('O2', 'A', 1, 1000)
+>       shop.cancel('O1')
+
+tests\test_orders.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x0000028267F69220>
+order_id = 'O1'
+
+    def cancel(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:31: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - ValueE...
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST6-SHIPPED-cancel-R-O5-R-O6]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST7-CANCELLED-ship-R-O6]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST8-CANCELLED-cancel-R-O5-R-O6]
+FAILED tests/test_orders.py::test_cancel_twice_restores_stock_only_once - Val...
+FAILED tests/test_orders.py::test_cancel_after_ship_keeps_order_shipped - Fai...
+FAILED tests/test_orders.py::test_cancel_one_of_two_orders_affects_only_that_order
+7 failed, 77 passed in 0.15s

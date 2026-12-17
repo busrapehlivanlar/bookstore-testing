@@ -1,0 +1,126 @@
+bookstore/pricing.py:2
+- if subtotal < 0:
++ if subtotal <= 0:
+
+............................................FFF......................... [ 85%]
+.....F......                                                             [100%]
+================================== FAILURES ===================================
+________________ test_discount_zero_subtotal_is_valid[premium] ________________
+
+premium = True, coupon = False, expected = 10
+
+    @pytest.mark.parametrize("premium, coupon, expected", [
+        pytest.param(True, False, 10, id="premium"),
+        pytest.param(False, True, 5, id="coupon"),
+        pytest.param(False, False, 0, id="none"),
+    ])
+    def test_discount_zero_subtotal_is_valid(premium, coupon, expected):
+        """Boundary 0 (lowest valid value), R-P1 with R-P2/R-P3."""
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = True, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:3: ValueError
+________________ test_discount_zero_subtotal_is_valid[coupon] _________________
+
+premium = False, coupon = True, expected = 5
+
+    @pytest.mark.parametrize("premium, coupon, expected", [
+        pytest.param(True, False, 10, id="premium"),
+        pytest.param(False, True, 5, id="coupon"),
+        pytest.param(False, False, 0, id="none"),
+    ])
+    def test_discount_zero_subtotal_is_valid(premium, coupon, expected):
+        """Boundary 0 (lowest valid value), R-P1 with R-P2/R-P3."""
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = False, coupon = True
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:3: ValueError
+_________________ test_discount_zero_subtotal_is_valid[none] __________________
+
+premium = False, coupon = False, expected = 0
+
+    @pytest.mark.parametrize("premium, coupon, expected", [
+        pytest.param(True, False, 10, id="premium"),
+        pytest.param(False, True, 5, id="coupon"),
+        pytest.param(False, False, 0, id="none"),
+    ])
+    def test_discount_zero_subtotal_is_valid(premium, coupon, expected):
+        """Boundary 0 (lowest valid value), R-P1 with R-P2/R-P3."""
+>       assert discount_rate(0, premium, coupon) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:3: ValueError
+____________________ test_order_total[T-E3-zero-subtotal] _____________________
+
+subtotal = 0, premium = False, coupon = False, express = False, expected = 1000
+
+    @pytest.mark.parametrize("subtotal, premium, coupon, express, expected", [
+        # T-E3: below free shipping, total = subtotal - discount + shipping
+        pytest.param(5000, False, False, False, 5000 - 0 + 1000, id="T-E3-standard"),
+        pytest.param(5000, False, False, True, 5000 - 0 + 1500, id="T-E3-express"),
+        pytest.param(5000, True, False, False, 5000 - 500 + 500, id="T-E3-premium"),
+        pytest.param(10000, True, False, False, 10000 - 1500 + 500, id="T-E3-premium-boundary10000"),
+        pytest.param(0, False, False, False, 1000, id="T-E3-zero-subtotal"),
+        # T-E1: discount amount rounded down
+        pytest.param(1999, False, True, False, 1999 - 99 + 1000, id="T-E1-coupon-99.95-rounds-to-99"),
+        pytest.param(1999, True, False, False, 1999 - 199 + 500, id="T-E1-premium-199.9-rounds-to-199"),
+        # T-E2: shipping based on original subtotal, not on discounted amount
+        pytest.param(16000, True, False, False, 16000 - 2400 + 0, id="T-E2-premium-discounted-below-15000"),
+        pytest.param(15000, False, True, False, 15000 - 750 + 0, id="T-E2-coupon-boundary15000"),
+    ])
+    def test_order_total(subtotal, premium, coupon, express, expected):
+        """R-P6 (formula and rounding), R-P7 (shipping uses original subtotal)."""
+>       assert order_total(subtotal, premium, coupon, express) == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_pricing.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+bookstore\pricing.py:26: in order_total
+    discount = subtotal * discount_rate(subtotal, premium, coupon) // 100
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+subtotal = 0, premium = False, coupon = False
+
+    def discount_rate(subtotal, premium, coupon):
+        if subtotal <= 0:
+>           raise ValueError('negative subtotal')
+E           ValueError: negative subtotal
+
+bookstore\pricing.py:3: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_pricing.py::test_discount_zero_subtotal_is_valid[premium]
+FAILED tests/test_pricing.py::test_discount_zero_subtotal_is_valid[coupon] - ...
+FAILED tests/test_pricing.py::test_discount_zero_subtotal_is_valid[none] - Va...
+FAILED tests/test_pricing.py::test_order_total[T-E3-zero-subtotal] - ValueErr...
+4 failed, 80 passed in 0.15s

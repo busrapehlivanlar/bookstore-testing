@@ -1,0 +1,6 @@
+bookstore/orders.py:16
+- total = order_total(quantity * unit_price, premium, coupon, express)
++ total = order_total(quantity + unit_price, premium, coupon, express)
+
+..                                                                       [100%]
+2 passed in 0.02s

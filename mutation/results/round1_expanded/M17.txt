@@ -1,0 +1,52 @@
+bookstore/orders.py:32
+- self.stock[order['sku']] += order['quantity']
++ self.stock[order['sku']] -= order['quantity']
+
+.................F......F.F............................................. [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+___________________ test_cancel_placed_order_restores_stock ___________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001FC928D5AC0>
+
+    def test_cancel_placed_order_restores_stock(shop):
+        """ST4, SQ2: PLACED -> CANCELLED, stock restored, R-O5."""
+        put_in_state(shop, 'PLACED')
+        shop.cancel('O1')
+        assert shop.orders['O1']['status'] == 'CANCELLED'
+>       assert shop.stock['A'] == 5
+E       assert 1 == 5
+
+tests\test_orders.py:141: AssertionError
+_________________ test_cancel_twice_restores_stock_only_once __________________
+
+shop = <bookstore.orders.Bookstore object at 0x000001FC92596330>
+
+    def test_cancel_twice_restores_stock_only_once(shop):
+        """SQ3: place -> cancel -> cancel, stock 5 (not 7), R-O5 'exactly once'."""
+        put_in_state(shop, 'PLACED')
+        shop.cancel('O1')
+        with pytest.raises(ValueError):
+            shop.cancel('O1')
+>       assert shop.stock['A'] == 5
+E       assert 1 == 5
+
+tests\test_orders.py:177: AssertionError
+____________ test_cancel_one_of_two_orders_affects_only_that_order ____________
+
+shop = <bookstore.orders.Bookstore object at 0x000001FC928D7920>
+
+    def test_cancel_one_of_two_orders_affects_only_that_order(shop):
+        """SQ5: cancelling O1 restores only O1's quantity, O2 stays PLACED, R-O5."""
+        shop.place('O1', 'A', 2, 1000)
+        shop.place('O2', 'A', 1, 1000)
+        shop.cancel('O1')
+>       assert shop.stock['A'] == 4
+E       assert 0 == 4
+
+tests\test_orders.py:195: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_cancel_placed_order_restores_stock - assert...
+FAILED tests/test_orders.py::test_cancel_twice_restores_stock_only_once - ass...
+FAILED tests/test_orders.py::test_cancel_one_of_two_orders_affects_only_that_order
+3 failed, 81 passed in 0.13s

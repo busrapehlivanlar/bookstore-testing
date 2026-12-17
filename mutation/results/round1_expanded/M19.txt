@@ -1,0 +1,140 @@
+bookstore/orders.py:24
+- if order['status'] != 'PLACED':
++ if order['status'] == 'PLACED':
+
+................F.FFF....F.............................................. [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+___________________________ test_ship_placed_order ____________________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000185D5445DF0>
+
+    def test_ship_placed_order(shop):
+        """ST3, SQ1: PLACED -> SHIPPED, stock unchanged, R-O4."""
+        put_in_state(shop, 'PLACED')
+>       shop.ship('O1')
+
+tests\test_orders.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000185D5445DF0>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+__ test_invalid_transition_raises_and_changes_nothing[ST5-SHIPPED-ship-R-O6] __
+
+shop = <bookstore.orders.Bookstore object at 0x00000185D5123950>
+state = 'SHIPPED', event = 'ship'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+>       put_in_state(shop, state)
+
+tests\test_orders.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_orders.py:38: in put_in_state
+    store.ship('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000185D5123950>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+_ test_invalid_transition_raises_and_changes_nothing[ST6-SHIPPED-cancel-R-O5-R-O6] _
+
+shop = <bookstore.orders.Bookstore object at 0x00000185D5447B60>
+state = 'SHIPPED', event = 'cancel'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+>       put_in_state(shop, state)
+
+tests\test_orders.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_orders.py:38: in put_in_state
+    store.ship('O1')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000185D5447B60>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+_ test_invalid_transition_raises_and_changes_nothing[ST7-CANCELLED-ship-R-O6] _
+
+shop = <bookstore.orders.Bookstore object at 0x00000185D54474A0>
+state = 'CANCELLED', event = 'ship'
+
+    @pytest.mark.parametrize("state, event", [
+        pytest.param('SHIPPED', 'ship', id="ST5-SHIPPED-ship-R-O6"),
+        pytest.param('SHIPPED', 'cancel', id="ST6-SHIPPED-cancel-R-O5-R-O6"),
+        pytest.param('CANCELLED', 'ship', id="ST7-CANCELLED-ship-R-O6"),
+        pytest.param('CANCELLED', 'cancel', id="ST8-CANCELLED-cancel-R-O5-R-O6"),
+    ])
+    def test_invalid_transition_raises_and_changes_nothing(shop, state, event):
+        """Terminal states reject every event without changing status or stock."""
+        put_in_state(shop, state)
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests\test_orders.py:154: Failed
+_________________ test_cancel_after_ship_keeps_order_shipped __________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000185D5446C30>
+
+    def test_cancel_after_ship_keeps_order_shipped(shop):
+        """SQ4: place -> ship -> cancel, still SHIPPED, stock 3, R-O6."""
+        put_in_state(shop, 'PLACED')
+>       shop.ship('O1')
+
+tests\test_orders.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000185D5446C30>
+order_id = 'O1'
+
+    def ship(self, order_id):
+        order = self.orders[order_id]
+        if order['status'] == 'PLACED':
+>           raise ValueError('invalid transition')
+E           ValueError: invalid transition
+
+bookstore\orders.py:25: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_ship_placed_order - ValueError: invalid tra...
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST5-SHIPPED-ship-R-O6]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST6-SHIPPED-cancel-R-O5-R-O6]
+FAILED tests/test_orders.py::test_invalid_transition_raises_and_changes_nothing[ST7-CANCELLED-ship-R-O6]
+FAILED tests/test_orders.py::test_cancel_after_ship_keeps_order_shipped - Val...
+5 failed, 79 passed in 0.15s

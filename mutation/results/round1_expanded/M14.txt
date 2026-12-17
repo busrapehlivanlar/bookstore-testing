@@ -1,0 +1,37 @@
+bookstore/orders.py:14
+- if quantity > self.stock[sku]:
++ if quantity >= self.stock[sku]:
+
+.F...................................................................... [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+_____________________ test_place_exactly_available_stock ______________________
+
+shop = <bookstore.orders.Bookstore object at 0x00000148303F57F0>
+
+    def test_place_exactly_available_stock(shop):
+        """K-E2 boundary (quantity = stock), R-O1, R-O3."""
+>       total = shop.place('O1', 'A', 5, 1000)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_orders.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <bookstore.orders.Bookstore object at 0x00000148303F57F0>
+order_id = 'O1', sku = 'A', quantity = 5, unit_price = 1000, premium = False
+coupon = False, express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+
+bookstore\orders.py:15: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_orders.py::test_place_exactly_available_stock - ValueError:...
+1 failed, 83 passed in 0.12s

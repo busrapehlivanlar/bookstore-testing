@@ -1,0 +1,2 @@
+M20 discount_rate: 120404 inputs compared, 0 differences
+M21 shipping_fee: 120404 inputs compared, 0 differences

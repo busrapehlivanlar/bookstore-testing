@@ -1,0 +1,6 @@
+bookstore/pricing.py:20
+- if express:
++ if express or premium:
+
+..                                                                       [100%]
+2 passed in 0.02s

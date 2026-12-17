@@ -1,0 +1,6 @@
+bookstore/orders.py:14
+- if quantity > self.stock[sku]:
++ if quantity >= self.stock[sku]:
+
+..                                                                       [100%]
+2 passed in 0.01s
