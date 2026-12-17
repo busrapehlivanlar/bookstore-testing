@@ -1,0 +1,20 @@
+# after fixing D3
+warning: in the working copy of 'bookstore/orders.py', LF will be replaced by CRLF the next time Git touches it
+diff --git a/bookstore/orders.py b/bookstore/orders.py
+index 81a58d6..1182a60 100644
+--- a/bookstore/orders.py
++++ b/bookstore/orders.py
+@@ -27,7 +27,7 @@ class Bookstore:
+ 
+     def cancel(self, order_id):
+         order = self.orders[order_id]
+-        if order['status'] == 'CANCELLED':
++        if order['status'] != 'PLACED':
+             raise ValueError('invalid transition')
+         self.stock[order['sku']] += order['quantity']
+         order['status'] = 'CANCELLED'
+
+$ python -m pytest -q
+........................................................................ [ 85%]
+............                                                             [100%]
+84 passed in 0.10s
