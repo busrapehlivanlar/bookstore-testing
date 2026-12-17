@@ -106,3 +106,6 @@ tests and documented as defects in Phase B.
 
 Neither difference is visible with partition representatives alone (5,000 / 20,000, or quantity
 2 / 4 / 6): both lie exactly on a boundary.
+
+A third difference (cancelling a `SHIPPED` order) was found with the state-transition table; see
+`03_state_transition.md`.
