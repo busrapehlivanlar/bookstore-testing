@@ -1,7 +1,7 @@
 # Online Bookstore testing project
 
 Student: Büşra Pehlivanlar (220315051) - individual project.
-Repository: https://github.com/busrapehlivanlar/bookstore-testing (private).
+Repository: https://github.com/busrapehlivanlar/bookstore-testing (public).
 Report: `report/Bookstore_Test_Report.pdf` (editable copy: `.docx`).
 
 The requirements in the project brief are the test oracle; the implementation is not the

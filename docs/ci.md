@@ -1,6 +1,6 @@
 # Continuous integration
 
-Repository: https://github.com/busrapehlivanlar/bookstore-testing (private)
+Repository: https://github.com/busrapehlivanlar/bookstore-testing (public)
 Workflow: `.github/workflows/tests.yml` (supplied with the starter project, not modified).
 
 ## Workflow inspection
